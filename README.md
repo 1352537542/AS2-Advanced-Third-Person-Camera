@@ -1,80 +1,144 @@
 # 高级第三人称相机 · Advanced Third Person Camera
 
-**Men of War: Assault Squad 2 · 战争之人：突击小队 2**  
-[下载 v158 / Download v158](https://github.com/1352537542/AS2-Advanced-Third-Person-Camera/releases/download/v158/AssaultSquad2TPS-v158.zip) · [更新日志 / Changelog · v128–v158](CHANGELOG.txt) · [English](#english)
+在《战争之人：突击小队 2》中，你可以先从战术视角指挥全队，再接管一名士兵，从肩后观察街角，切到第一人称用枪上的瞄具射击。选中坦克、火炮或固定机枪，也可以从第三人称直接操纵。随时按 Tab 返回战术视角，继续下达命令。
+
+Command your squad from the tactical map in Men of War: Assault Squad 2, then take over one soldier. Look around a corner over their shoulder, switch to first person and aim down the weapon’s sights. You can also take third-person control of tanks, artillery and emplaced guns. Press Tab to return to squad command.
+
+[简体中文](#简体中文) · [English](#english)
+
+[GitHub 最新版 / Latest release](https://github.com/1352537542/AS2-Advanced-Third-Person-Camera/releases/latest) · [双语更新日志 / Changelog](https://github.com/1352537542/AS2-Advanced-Third-Person-Camera/blob/main/CHANGELOG.txt)
+
+[蓝奏云最新版 / Latest mirror](https://wwbqg.lanzoue.com/b00oej77ra)　密码 / Code **fzls**  
+[蓝奏云历史版本 / Previous versions](https://wwbqg.lanzoue.com/b00oej783c)　密码 / Code **4pu3**
 
 ![Advanced Third Person Camera](preview.jpg)
 
-## 下载与分流 / Downloads
-
-| 版本 / Version | 蓝奏云 / Lanzou | 密码 / Code |
-| --- | --- | --- |
-| 最新版 / Latest | https://wwbqg.lanzoue.com/b00oej77ra | `fzls` |
-| 历史版本 / Archive | https://wwbqg.lanzoue.com/b00oej783c | `4pu3` |
-
-在 GitHub [Releases](https://github.com/1352537542/AS2-Advanced-Third-Person-Camera/releases/latest) 的 Assets 中选择 **AssaultSquad2TPS-v158.zip**。GitHub 自动生成的 Source code 压缩包只含项目介绍和更新记录。  
-Choose **AssaultSquad2TPS-v158.zip** under Assets. GitHub’s automatic Source code archives contain the project page and changelog only.
-
 ## 简体中文
 
-选中一名士兵，按 **Tab** 从战术视角切到肩后，按 **T** 换到第一人称。靠近掩体时可用鼠标中键换肩。选中载具或固定武器后，也可以按 Tab 从第三人称直接操作。
+### 安装与启动
 
-### 安装与首次使用
+1. 下载 Assets 中以 AssaultSquad2TPS-v 开头的 ZIP，完整解压到独立的可写文件夹。保留 EXE、DLL、INI 和资源目录的相对位置。GitHub 自动生成的 Source code 包不含程序。
+2. 运行 AssaultSquad2TPS.exe，在主页选择并保存包含 mowas_2.exe 或 mowas_2_ed.exe 的游戏目录。
+3. 保持启动器运行，再打开游戏或编辑器。编辑器请用 F1 游戏模式。进入战局后再选兵接管。
 
-1. 将完整 ZIP 解压到可写的独立文件夹，保持 EXE、DLL、INI 和资源目录在一起。无需把程序放进游戏的 mods 目录。
-2. 运行 **AssaultSquad2TPS.exe**，在主页检查游戏路径。若路径与本机不同，选择包含 `mowas_2.exe` 或 `mowas_2_ed.exe` 的文件夹并保存。
-3. 保持启动器运行，再打开游戏或编辑器。编辑器请进入 F1 游戏模式。进入战局，选中支持直接控制的单位后按 Tab。
-4. 更新前关闭游戏、编辑器和启动器，备份个人 INI、武器库、实体库和贴图。建议先将新版解压到新目录，再迁移个人设置。
+### 第一次上手
 
-| 默认操作 | 效果 |
+选中一名可直接控制的步兵 → 短按 Tab 接管 → 用 WASD 移动、鼠标转向 → 右键瞄准、左键射击 → 再按 Tab 返回。想临时观察士兵的视野，按住 Tab，松开即返回。
+
+### 常用按键
+
+以下按发布包键位列出。移动和射击沿用游戏直控设置。模组热键可在主页或“步兵 → 热键”修改，点击键位后按 Delete 可清除绑定。
+
+**视角与瞄准**
+
+| 按键 | 操作 |
 | --- | --- |
-| Tab | 短按切换视角，长按松开后返回，默认分界为 0.5 秒 |
-| T / 鼠标中键 | 步兵第一、第三人称切换 / 左右换肩 |
-| 鼠标右键 | 放大瞄准，可在主页选择按住或切换 |
-| F | 步兵近战，轻按一次执行一次 |
-| Home | 呼出置顶启动器或最小化 |
+| **Tab** | 切换战术视角与直接控制。短按保留，长按松开返回，默认分界为 0.5 秒 |
+| **T** | 步兵第三人称（TPS）与第一人称（FPS）互切 |
+| **Q / E** | 切到左肩 / 右肩 |
+| **鼠标中键** | 左右换肩 |
+| **鼠标右键** | 放大瞄准，可选按住或切换。步兵 FPS 下进入机瞄 |
+| **Alt** | 步兵 TPS 右键瞄准时，在放大与机瞄间切换。短按保留，长按松开还原 |
+| **鼠标滚轮** | 普通 TPS 调整镜头远近，放大或机瞄时调整视野角。普通 FPS 保留游戏原用途 |
 
-### 可以调节什么
+**移动与战斗**
 
-- **步兵**。分别设置相机偏移、视野和过渡。游戏本体及 DLC 轻武器已适配机瞄。使用其他模组时，在机瞄相机的进阶配置中重新扫描武器库，可按武器调整模型机瞄、校准跟随或使用透明 PNG。
-- **动作与瞄准**。v158 近战默认覆盖正前方 120°、4 米。按键生效 0.4 秒后按当时朝向和距离判定，只击杀最近的一名范围内存活敌方步兵。动作提前结束仍会判定。角度和距离可调，已有设置会保留。
-- **载具与固定武器**。分别调节常规和放大镜头，可按实体设置自适应高度与瞄准贴图。
-- **准心与射击反馈**。可分别控制原版标志、自定义动态准心、相机震动、后坐力、击中与击杀反馈。详细参数见包内《使用说明-简体中文.txt》。
+| 按键 | 操作 |
+| --- | --- |
+| **W / A / S / D** | 移动，移动鼠标改变朝向 |
+| **Shift + 移动键** | 步兵冲刺，瞄准可打断冲刺 |
+| **Ctrl / Z** | 蹲下 / 卧倒，再按对应键恢复 |
+| **空格** | 翻越障碍 |
+| **鼠标左键** | 射击或使用手中物品 |
+| **1 / 2** | 循环左 / 右武器栏。载具可用的武器与弹种由游戏决定 |
+| **G** | 取出投掷物，再按循环种类 |
+| **F** | 步兵近战，按一次攻击一次 |
 
-### 兼容性与故障排查
+**战术操作与设置**
 
-启动器将随包 DLL 加载到运行中的游戏或编辑器进程，以实现相机和控制功能。这种行为也可能触发安全软件警告。请核对下载来源和 Release 附带的 SHA-256，无法确认时请勿运行。
+| 按键 | 操作 |
+| --- | --- |
+| **X** | 启用“允许切换原版战术直接控制”后，可在保持直控时切回战术镜头。短按切换，长按临时使用 |
+| **Home** | 呼出置顶启动器或最小化，方便边玩边调整 |
 
-其他模组的骨骼、武器和资源定义可能影响效果。联机前双方可在主页开启联机兼容模式并重启游戏。双方仍需保持游戏资源一致，部分功能受限，近战仅播放本地动画。遇到问题请在主页打开诊断日志，反馈游戏版本、模组列表和复现步骤，分享前移除个人路径等信息。
+### 主要功能
+
+- **视角与操作**。分别设置左右肩、第一人称、放大和机瞄的相机位置、视野与切换速度。可记住上次步兵视角、保存多套预设，并在打开背包或转移物品时自动释放鼠标。
+- **武器与机瞄**。游戏本体及 DLC 轻武器均已适配机瞄。可使用真实武器模型或透明 PNG 瞄具。其他模组可在进阶配置中扫描武器库，逐把校准相机与枪械的位置，调整移动惯性和开火后坐力。
+- **步兵动作**。可统一站立与行走持枪姿势，校正枪身侧倾，调节骨骼瞄准和开火动作。近战默认检查正前方 120°、4 米内最近的存活敌方步兵，范围可在“动作与瞄准”修改。
+- **载具与固定武器**。分别设置普通与放大镜头，按车体高度自适应调整。可按实体保存独立参数，让坦克、火炮和固定机枪使用不同的观察位置和瞄准贴图。
+- **准心与界面**。分别控制静态准心、子弹落点和散布圈。自定义准心可随行走、冲刺和射击扩张。还可隐藏底部快捷栏、第一人称头部模型，并减少近距离模型截断。
+- **射击与反馈**。按视角调整精度和后坐力，按单位类型设置伤害与开火震动。可配置击中音效、击杀标志和个人击杀信息。步兵另有受击方向、低生命值红色滤镜和单人或编辑器中的自动回血。
+
+### 更新、兼容与安全
+
+升级前关闭游戏、编辑器和启动器，备份个人 INI、武器库、实体库与贴图。详细设置请看包内《使用说明-简体中文.txt》。遇到问题可在主页打开诊断日志，分享前请移除个人路径。
+
+可搭配其他模组使用，特殊骨骼和资源定义可能影响效果。联机双方需保持资源一致，开启联机兼容模式并重启游戏。部分功能受限，近战只播放本地动画。
+
+启动器会将随包 DLL 加载到游戏或编辑器进程。恶意软件也可能使用类似的进程注入方式，因此安全软件可能发出警告。请核对下载来源和 GitHub Release 附带的 SHA-256，无法确认时请勿运行。
 
 ## English
 
-Press **Tab** to move from the tactical map to an over-the-shoulder view. Switch to first person with **T**, or swap shoulders with the middle mouse button when working around cover. Vehicles and emplaced weapons also support third-person control.
+### Install and launch
 
-### Install and play
+1. Under Assets, download the ZIP starting with AssaultSquad2TPS-v. Extract the whole archive to a writable folder, keeping the EXE, DLL, INI files and resource folders together. GitHub’s automatic Source code archives contain no program.
+2. Run AssaultSquad2TPS.exe. On Home, select and save the game folder containing mowas_2.exe or mowas_2_ed.exe.
+3. Leave the launcher open, then start the game or editor. Use F1 game mode in the editor. Select a unit once the battle has loaded.
 
-1. Extract the full ZIP into a writable folder. Keep the EXE, DLL, INI files and resource folders together. The game’s mods folder is optional.
-2. Run **AssaultSquad2TPS.exe**. On Home, check the game path and save the folder containing `mowas_2.exe` or `mowas_2_ed.exe`.
-3. Leave the launcher open and start the game or editor. Use F1 game mode in the editor. Select a unit that supports direct control and press Tab.
-4. Before updating, close the game, editor and launcher. Back up personal settings, libraries and textures. Extract the new build separately before migrating your settings.
+### First steps
 
-| Default control | Action |
+Select a soldier who supports direct control. Tap Tab, move with WASD and look around with the mouse. Aim with the right mouse button and fire with the left. Tap Tab again to return. For a quick look from the soldier’s perspective, hold Tab and release to go back.
+
+### Controls
+
+These bindings match the release package. Movement and firing follow the game’s direct-control settings. Rebind mod shortcuts on Home or under Infantry → Hotkeys. Select a binding and press Delete to clear it.
+
+**View and aim**
+
+| Key | Action |
 | --- | --- |
-| Tab | Tap to switch views or hold and release to return. The default threshold is 0.5 seconds. |
-| T / Middle mouse | Switch infantry perspective / swap shoulders |
-| Right mouse | Aim. Choose hold or toggle on Home. |
-| F | Perform one infantry melee attack per press |
-| Home | Bring the launcher to the front or minimize it |
+| **Tab** | Switch between tactical and direct control. Tap to stay or hold and release to return. The default threshold is 0.5 s |
+| **T** | Switch infantry between third person (TPS) and first person (FPS) |
+| **Q / E** | Select the left / right shoulder |
+| **Middle mouse** | Swap shoulders |
+| **Right mouse** | Aim using hold or toggle. In infantry FPS, aim down sights |
+| **Alt** | While aiming in infantry TPS, switch between zoom and iron sights. Tap to keep the change or hold for a temporary switch |
+| **Mouse wheel** | Adjust camera distance in TPS or field of view while zoomed or aiming down sights. Normal FPS keeps the game’s wheel action |
+
+**Movement and combat**
+
+| Key | Action |
+| --- | --- |
+| **W / A / S / D** | Move. Use the mouse to turn |
+| **Shift + movement** | Sprint on foot. Aiming interrupts a sprint |
+| **Ctrl / Z** | Toggle crouch / prone |
+| **Space** | Vault an obstacle |
+| **Left mouse** | Fire or use the held item |
+| **1 / 2** | Cycle the left / right weapon slot. Vehicle weapons and ammunition depend on the unit |
+| **G** | Equip a throwable. Press again to cycle types |
+| **F** | Perform one infantry melee attack per press |
+
+**Tactical control and settings**
+
+| Key | Action |
+| --- | --- |
+| **X** | With stock tactical direct control enabled, keep controlling the unit from the tactical camera. Tap to toggle or hold temporarily |
+| **Home** | Bring the launcher to the front or minimize it while playing |
 
 ### Features
 
-- **Infantry**. Tune offsets, field of view and transitions. Iron sights cover base-game and DLC small arms. For modded weapons, rescan the library in Advanced Setup, then calibrate model sights or assign transparent PNG overlays.
-- **Motion & Aim**. In v158, melee defaults to a 120° forward arc and a 4 m reach. Each press checks once after 0.4 seconds of game time, even if the animation ends early. Only the closest living enemy infantryman inside the current arc and range is killed. Both limits are adjustable. Saved settings are preserved.
-- **Vehicles & Guns**. Set normal and zoom cameras independently. Override adaptive height and aim textures for individual entities.
-- **Crosshairs and feedback**. Customize native indicators, dynamic crosshairs, shake, recoil, hit sounds and kill notices. See Readme-English.txt in the ZIP for details.
+- **Camera and controls**. Tune camera position, field of view and transitions for either shoulder, first person, zoom and iron sights. Remember the last infantry view, save presets and release the cursor automatically when managing inventory.
+- **Weapons and sights**. Base-game and DLC small arms have sight profiles. Aim using the weapon model or a transparent PNG overlay. Scan mod libraries in Advanced Setup, align each weapon with the camera and tune sway and recoil.
+- **Infantry movement**. Match standing and walking grips, correct weapon tilt and adjust aim alignment and firing animations. Melee targets the closest living enemy infantryman within a 120° forward arc and 4 m by default. Adjust both limits under Motion & Aim.
+- **Vehicles and emplacements**. Tune normal and zoom views separately and adapt camera height to the unit. Give individual tanks, artillery pieces and mounted guns their own viewpoints and sight overlays.
+- **Crosshairs and HUD**. Control the static reticle, impact marker and spread circle separately. Customize a crosshair that expands with movement and firing. Hide the bottom toolbar or first-person head model and reduce close-up clipping.
+- **Fire and feedback**. Tune accuracy and recoil by view, and damage and camera shake by unit type. Customize hit sounds, kill markers and personal kill notices. Infantry options include directional damage indicators, a low-health tint and health regeneration in single-player or the editor.
 
-### Compatibility and troubleshooting
+### Updates, compatibility and security
 
-The launcher loads the included DLL into the running game or editor to provide camera and control features. Security tools may flag this behavior. Verify the source and release SHA-256 before running. If in doubt, stop.
+Before updating, close the game, editor and launcher. Back up personal INI files, libraries and textures. See Readme-English.txt for details. Open the diagnostic log on Home and remove personal paths before sharing it.
 
-Custom skeletons, weapon definitions and resources can affect compatibility. For multiplayer, enable compatibility mode on both PCs and restart the game. Matching resources are still required. Some features are restricted and melee is animation-only. For support, open the diagnostic log on Home and include your game build, active mods and steps to reproduce. Remove personal paths before sharing logs.
+Custom skeletons and resources in other mods can affect compatibility. For multiplayer, match resources on both PCs, enable compatibility mode and restart the game. Some features are limited. Melee plays only a local animation.
+
+The launcher loads the included DLL into the game or editor process. Malware can use similar injection techniques, so security tools may flag this behavior. Verify the source and the SHA-256 supplied with the GitHub release. If unsure, do not run the files.
