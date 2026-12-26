@@ -1,0 +1,250 @@
+﻿高级第三人称相机 · 更新日志
+Advanced Third Person Camera · Changelog
+
+从 v128 开始，按最新版本优先排列。版本日期使用北京时间。
+Covers v128 onward, newest first. Release dates use China Standard Time.
+
+[v158] 2026-12-26
+简体中文
+• 近战默认距离改为 4 米，保留已有设置。枪托击打、拳击、踢击等均在按键生效 0.4 秒后独立判定一次，修复动作提前结束导致近战未命中的问题。
+
+English
+• Melee now defaults to 4 m and keeps saved settings. All attacks check for a target once after 0.4 seconds of game time, even if the animation ends early or fails to play.
+
+[v157] 2026-12-26
+简体中文
+• 步兵 → 动作与瞄准 → 近战击杀范围。默认总角度为 120°（正前方左右各 60°），距离为 2.00 米。总角度可设为 1–360°，360° 覆盖四周。距离可设为 0.01–100 米，支持两位小数。角度按角色水平朝向计算，距离包含高度差。所有近战动作共用这组范围。击打时重新查找最近的一名存活敌方步兵，出界则打空。原版选招和命中时机保留，多人对局仅播放本地动作。
+
+English
+• Infantry → Motion & Aim → Melee Kill Range. The default arc is 120° (60° to each side) and the default range is 2.00 m. Set a full arc of 1–360° and a range of 0.01–100 m with up to two decimal places. A 360° arc includes enemies behind you. The arc follows the soldier’s horizontal facing. Distance includes height differences. All moves share these limits. At impact only the nearest living enemy infantryman in range is killed. Native move selection and timing remain in use. Multiplayer plays only a local animation.
+
+[v156] 2026-12-26
+简体中文
+• 步兵 → 热键 → 近战攻击。步兵 TPS/FPS 下轻按 F，可改键或按 Delete 清空。按住不会连播，冲刺、校准和翻越优先。单人游戏及编辑器优先用原版选招，依据手持物品、目标姿态、朝向等条件播放枪托击打、向下补击、刀刺、拳击或踢击。没有目标或原版未给出合适动作时，按手持物品和可用姿态选择备用动作。
+• 以角色水平朝向为中心左右各 45°，近、中、远距离分别为 17、29、35 个游戏单位。击打时重新按三维距离选择范围内最近的一名存活敌方步兵，直接触发死亡，未命中则打空。每次动作只判定一次。多人对局仅播放本地动作。日志 TPS_MELEE_START 的 native=1 表示使用原版选招，IMPACT 表示命中判定，MISS 表示打空，INTERRUPTED 表示动作提前结束。
+
+English
+• Infantry → Hotkeys → Melee Attack. Tap F in infantry TPS/FPS. Rebind it or press Delete to clear it. Holding does not repeat. Sprinting, calibration and vaulting take priority. In single-player and the editor, the native move selector considers equipment, target posture and orientation. Moves include butt strikes, downward blows, stabs, punches and kicks. A fallback uses equipment and available posture information if no target or suitable native move is found.
+• The arc extends 45° to either side of the soldier's heading. Near, medium and far reach are 17, 29 and 35 game units. At impact, the closest living enemy infantryman in range by 3D distance is killed. Each swing checks once and may miss. Multiplayer plays only a local animation. TPS_MELEE_START logs native=1 for a native selection. IMPACT reports a strike, MISS a miss and INTERRUPTED an early end.
+
+[v155] 2026-12-26
+简体中文
+• 步兵 → 热键 → 近战动画。TPS/FPS 直控步兵时轻按 F，直接播放一次原版枪托击打动作 fight_front_club_begin。无需目标，不退出直控，不触发伤害或击杀。按住不会连播。冲刺、选轴校准或同时触发翻越时不播放。可改键，按 Delete 清空。
+
+English
+• Infantry → Hotkeys → Melee Anim. Tap F in infantry TPS/FPS to play the original fight_front_club_begin butt strike once. No target is required. This keeps direct control and applies no damage or kill. Holding the key does not repeat. Sprinting, grip calibration and simultaneous vaults take priority. Rebind the key or press Delete to clear it.
+
+[v154] 2026-12-26
+简体中文
+• 改进步兵近战。按 F 后先检查准心命中的敌人，再从躯干和较低位置向前搜索。选中后暂时释放直控，复核目标，再由原版执行近战。动作结束或等待超时后尝试恢复原视角。日志 TPS_MELEE_SELECTED 表示已选中，ORDER_SENT 表示已提交，ANIMATION_STARTED 才表示观察到动作，END 记录结束原因。未找到目标时可查看各条射线被排除的原因。
+• 暂停菜单打开时同步系统鼠标和游戏内部坐标。TPS_MENU_CLICK 记录点击前缓存和实际客户区坐标。
+
+English
+• Infantry melee checks the crosshair first, then sweeps forward at two heights. The mod briefly releases direct control, revalidates the enemy, submits the native order and attempts to resume the previous view after the animation or a timeout. TPS_MELEE_SELECTED indicates acquisition, ORDER_SENT indicates submission, ANIMATION_STARTED confirms a detected clip and END reports the outcome. Misses include rejection counts.
+• Synchronize the internal pointer with client coordinates in pause menus. TPS_MENU_CLICK records the previous cached position and the click position.
+
+[v153] 2026-12-26
+简体中文
+• 近战攻击默认为 F，可重新绑定或按 Delete 清空。单人游戏和编辑器中，步兵 TPS/FPS 直控时靠近敌人，面朝目标按一次。优先选取准心处的敌方步兵，随后检查正前方及两侧小范围，距离上限约 2.5 米。冲刺、换弹或动作被占用时请稍后再按。原版负责动画、命中、反击和伤害，不保证一击击杀。多人对局不提交本地近战指令。
+
+English
+• Melee Attack defaults to F. Rebind it or press Delete to clear it. In single-player or the editor, control infantry in TPS/FPS, face a nearby enemy and tap once. The crosshair has priority, followed by a narrow sweep ahead within about 2.5 m. Wait until sprinting, reloading or other busy actions end. The game handles animations, hits, counters and damage. A kill is not guaranteed. Local melee orders are disabled in multiplayer.
+
+[v152] 2026-12-17
+简体中文
+• 主页“联机兼容模式（重启游戏生效）”默认关闭，沿用已有开关设置。联机前双方退出游戏，勾选并重启。DLL 正常加载，资源校验保持不变。等相机和选兵界面就绪 3 个渲染帧后启用视角、机瞄及反馈，选中单位后按 Tab。日志中 TPS_VIEW_WAIT 表示待命，view_active 表示视角可用，net=1 表示检测到多人状态。
+• 勾选期间游戏进程始终停用动画文件覆盖、枪口火光和光晕文件替换、任务插入。检测到多人状态时还停用模组伤害、精度、零重力、发射方向修正和自动任命队长。切回完整单人配置前取消勾选并重启游戏。编辑器不受此开关影响。已有本地资源差异仍需分别核对。
+• 联机脚本处理、直控退出逻辑和联机专用日志统一受此开关控制。关闭并重启后恢复常规流程。等待相机就绪期间，单人武器设置照常生效。
+
+English
+• Home → Multiplayer compatibility (restart) is off by default and preserves your previous selection. Close the game on both PCs, enable it and restart. DLL loading and resource validation remain unchanged. Camera controls, sights and feedback activate after three rendered frames with a camera and selection interface. Select a unit and press Tab. TPS_VIEW_WAIT indicates standby, view_active indicates a ready scene and net=1 indicates multiplayer.
+• While enabled, the game never replaces animation, muzzle flash, halo or mission files. Multiplayer also disables damage and accuracy multipliers, zero gravity, projectile direction adjustment and automatic squad leader promotion. Uncheck and restart before single-player to restore all features. This switch does not affect the editor or reconcile local resource differences.
+• The switch also controls multiplayer script handling, direct-control exits and network diagnostics. Disable it and restart to restore normal operation. Single-player weapon settings remain active while the camera initializes.
+
+[v151] 2026-12-17
+简体中文
+• 主页“联机延迟启用视角”沿用 v150 原始资源开关，默认关闭。联机前双方退出游戏，勾选并重启。DLL 正常加载，资源校验保持不变。等相机和选兵界面就绪 3 个渲染帧后启用视角、机瞄及反馈，选中单位后按 Tab。日志中 TPS_VIEW_WAIT 表示待命，view_active 表示视角可用，net=1 表示检测到多人状态。
+• 勾选期间游戏进程始终停用动画文件覆盖、枪口火光和光晕文件替换、任务插入。检测到多人状态时还停用模组伤害、精度、零重力、发射方向修正和自动任命队长。切回完整单人配置前取消勾选并重启游戏。编辑器不受此开关影响。已有本地资源差异仍需分别核对。
+
+English
+• Home → MP: deferred views uses the v150 native resource switch, off by default. Close the game on both PCs, enable it and restart. DLL loading and resource validation remain unchanged. Camera controls, sights and feedback activate after three rendered frames with a camera and selection interface. Select a unit and press Tab. TPS_VIEW_WAIT indicates standby, view_active indicates a ready scene and net=1 indicates multiplayer.
+• While enabled, the game never replaces animation, muzzle flash, halo or mission files. Multiplayer also disables damage and accuracy multipliers, zero gravity, projectile direction adjustment and automatic squad leader promotion. Uncheck and restart before single-player to restore all features. This switch does not affect the editor or reconcile local resource differences.
+
+[v150] 2026-12-17
+简体中文
+• 主页新增“联机原始资源模式”，默认关闭。两端退出游戏，勾选后再启动游戏，日志应显示 TPS_RESOURCE_MODE native=1。此模式不安装两个资源替换入口，暂停原版人物动画文件覆盖、枪口火光和光晕文件替换、任务插入。保留相机和编辑器原设置。游戏目录已有的文件仍由原版引擎读取。取消勾选后重启游戏即可恢复。
+
+English
+• Home adds MP native resources, off by default. Close the game on both PCs, enable the option and restart. Verify TPS_RESOURCE_MODE native=1 in the log. This skips both resource overrides for animations, muzzle flash and halo files, and mission inserts. Camera features and the editor retain their settings. Existing files in the game directory still load normally. Uncheck and restart to restore overrides.
+
+[v149] 2026-12-17
+简体中文
+• 本体普通武器直接使用挂接矩阵 +Y，发射器排除枪管轴后一次确定向上的轴。无需水平锁定。模组武器在静止站立或蹲伏后水平保持 4 个渲染帧，暂停新操作，保留松键、Esc 与退出直控。卧姿或移动时先正常操作，姿势符合要求后再启动。比较 X、Y、Z 正负方向与世界竖直的夹角，选取 30° 以内最接近的轴。失败后可水平站定或蹲稳重试。行走不换轴，不使用 30° 截断。
+• 联机时将任务脚本的直控、锁定及退出指令交给游戏处理。诊断日志新增 TPS_NET 时间、会话状态、控制器创建、脚本回调、命令分发和开火记录。若仍不同步，请保留两端的 AssaultSquad2TPS.log、game.log 及报错时间。
+
+English
+• Base-game weapons use attachment +Y directly. Launchers select an upright non-barrel axis once. Neither requires a horizon hold. Mod weapons wait until you stand still or crouch, then hold level for four rendered frames. New actions pause while releases, Escape and control exit remain available. Prone or moving soldiers remain playable until ready. The closest signed X/Y/Z axis within 30 degrees of world up wins. If necessary, look level and stand still or crouch to retry. Walking keeps that axis without a 30-degree cutoff.
+• Network matches pass mission control, lock and exit scripts to the game. TPS_NET records session state, time, controller creation, script callbacks, dispatch and sampled shots. For a desync, retain AssaultSquad2TPS.log and game.log from both peers and note the error time.
+
+[v148] 2026-12-17
+简体中文
+• 校正持枪侧倾开启时，进入步兵 TPS/FPS 后短暂保持水平。静止站立或蹲伏时连续采样 4 个渲染帧，选择最接近世界竖直方向且偏差不超过 30° 的武器轴。行走沿用锁定轴，校正不再受 30° 限制。未选定时请水平看向前方并站定或蹲稳。
+
+English
+• With grip roll correction enabled, infantry TPS/FPS briefly holds the horizon on entry. Four stationary standing or crouching frames select the weapon axis nearest world up within 30 degrees. Walking retains the selected axis without a 30-degree cutoff. If selection is pending, look level and stand still or crouch.
+
+[v147] 2026-12-16
+简体中文
+• 爆燃手枪采用通用侧倾选轴规则。在「步兵 → 动作与瞄准」可自定义选轴等待时间，默认 500 毫秒，范围 0 至 60000 毫秒。计时要求连续静止站立或蹲伏，0 表示达到姿势条件即可试算。
+
+English
+• Volkite pistols use the standard roll axis selection. Set the delay under Infantry → Motion & Aim. It defaults to 500 ms and accepts 0 to 60000 ms. The delay requires an uninterrupted stationary standing or crouching pose. At 0 ms, selection can start as soon as the pose qualifies.
+
+[v146] 2026-12-15
+简体中文
+• 侧倾选轴要求静止站姿或蹲姿连续至少 200 毫秒。识别到 UMW 40K 2.6.1 的爆燃手枪 volkite_pistol 时，仅以 +Z 试算。超过 30° 或无解时暂停，姿势恢复后继续使用 +Z。
+
+English
+• Grip roll selection waits for 200 ms of stationary standing or crouching. UMW 40K 2.6.1 volkite_pistol tests only +Z. The 30-degree and safety checks still apply, and correction resumes when the pose is suitable.
+
+[v145] 2026-12-15
+简体中文
+• 取消侧倾校正的磁盘轴线缓存。每次进入直控后用稳定的站姿或蹲姿选轴。默认轴首次合格也锁定，极端姿势暂停校正，恢复后沿用本次选定轴。
+
+English
+• Removed persistent grip roll axis storage. Each direct-control entry selects an axis in a stable standing or crouching pose. A valid default axis also locks. Extreme poses suspend correction and resume on the same axis.
+
+[v144] 2026-12-15
+简体中文
+• 侧倾校正遇到瞬时大俯仰时保留已选轴，安全后恢复。三轴试算失败后允许重试。启动器与日志优先读取源文件名，诊断记录来源、实体与库。
+
+English
+• Grip roll retains the selected axis during extreme pitch and resumes when the pose is safe. Failed three-axis trials can retry. The launcher and diagnostics prefer the source filename and log the source, entity and library.
+
+[v143] 2026-12-15
+简体中文
+• 步兵直控下连续两次检测到已松开的方向键仍在驱动移动时，清除对应残留输入。侧倾校正上限改为 30°。按源文件名区分装备，排除占位名。只保存合格轴，不保存 SKIP。日志新增校正角度统计。
+
+English
+• Direct infantry control clears stale movement bits after two consecutive released-key samples. Grip roll is limited to 30 degrees. Equipment is matched by source file, excluding placeholder names. Only successful alternative axes persist. Added angle diagnostics.
+
+[v142] 2026-12-15
+简体中文
+• 重写侧倾校正。保留本体规则。模组默认轴需要超过 40° 的校正时，在 TPS/FPS 站立或蹲伏状态下分别试算另外两轴。保存通过的轴或 SKIP，下次直接读取。取消生成采样、模型预选和旧版站姿投票。
+
+English
+• Reworked grip roll correction. Stock rules are unchanged. When the default mod axis needs more than 40 degrees, the standing or crouching TPS/FPS pose tests both other axes. The selected axis or SKIP is saved for reuse. Spawn sampling, model preselection and standing votes are retired.
+
+[v141] 2026-12-14
+简体中文
+• 校正持枪侧倾新增直控选轴与本地记忆。站立静止时连续三次可靠采样一致后保存，重新识别同一武器时读取。新增生成采样、直控条件、匹配来源、保存和实际校正结果日志，修复启动器日志版本号。
+
+English
+• Grip roll correction now learns a local axis from three consistent samples while standing still in direct control. Added arrival, eligibility, source, save and correction diagnostics. Corrected the launcher version in logs.
+
+[v140] 2026-12-14
+简体中文
+• 单位首次更新站立或移动动画、或首次绘制时登记。进入直控前，在站姿且挂接矩阵有效时计算并锁定该单位当前武器的兼容轴。切换视角不重算，离开地图后清空。本体规则不变。已启用模组库的普通武器默认仍用第二轴，校正超过 40° 才切换到锁定轴，发射器优先复用预选结果。未能提前取样时沿用模型文件预计算结果，仍超过 40° 则跳过校正。
+
+English
+• Infantry are registered on their first standing or movement animation update or first draw. Before direct control, a valid standing pose locks a compatibility axis for that unit and weapon. View changes reuse the result. Leaving the map clears it. Stock rules are unchanged. Ordinary weapons in enabled mod libraries start on axis 2 and switch only above 40 degrees. Launchers reuse the early selection when available. If sampling fails, the scanned model axis remains the fallback. Corrections above 40 degrees are skipped.
+
+[v139] 2026-12-14
+简体中文
+• 校正持枪侧倾恢复原有选轴方式。普通类别使用挂接矩阵第二轴，发射器使用原有自动选轴。扫描武器库时从模型文件预计算兼容轴，保存到 [GripModelAxis]，1、2、3 分别为 X、Y、Z，0 表示无可靠结果。已启用的模组库中，默认校正超过 40° 才切换到预计算轴，本次挂接期间不再切换。缺少可靠轴或仍需校正超过 40° 时跳过。新增或更新模组后请重新扫描武器库。
+
+English
+• Grip roll correction again uses the second attachment axis for ordinary categories and the original automatic selector for launchers. Library scans precompute model axes in [GripModelAxis] (1/2/3 for X/Y/Z, 0 for unknown). For enabled mod entries, a default correction above 40 degrees switches to the precomputed axis for that attachment. Unsafe or unresolved corrections are skipped. Rescan after installing or updating mods.
+
+[v138] 2026-12-14
+简体中文
+• 校正持枪侧倾改为所有已支持类别共用自动选轴。站立静止约 120 毫秒后，在三个不同采样时刻确认同一带方向的挂接轴。换枪后请先站稳，视角尽量平视。移动和蹲卧时复用已确认的轴。校正角超过 25° 时跳过本次校正，发射器同样适用。
+
+English
+• Roll correction now learns the signed attachment axis for every supported grip category. After changing weapons, stand still facing roughly level. Sampling starts after 120 ms and requires three consistent readings. Movement, crouching and prone poses reuse the confirmed axis. Corrections above 25 degrees are skipped, including for launchers.
+
+[v137] 2026-12-14
+简体中文
+• 主页选项改为“多选时将先前单选的步兵设为队长”，默认开启。战术视角单选 A，再框选包含 A 的步兵队伍。队伍稳定后自动调用原版任命指令，无需先按 Tab。仅在 A 仍属于当前活动队伍并且可控时执行。不会招募附近单位或强行合并队伍。
+
+English
+• Home now offers “Make previously selected soldier squad leader” (on by default). Select soldier A, then a squad containing A. Once the selection settles, the mod requests leadership through the native command before Tab. A must still be a controllable member of the active squad. It does not recruit nearby units or merge squads.
+
+[v136] 2026-12-14
+简体中文
+• 多选时优先直控先前单选的步兵现可识别由单一黄圈单位代表的整队。Tab 会检查先前单选者是否仍是该队可控成员，符合时重新单选并接管他。框选期间不改编组，未匹配时沿用原版目标。
+
+English
+• Tab now checks squad membership when one active soldier represents the group. If the last individually selected soldier is still a controllable member, Tab selects that soldier alone for direct control. Otherwise the native target is used. Drag selection does not change squad leadership through the mod.
+
+[v135] 2026-12-14
+简体中文
+• 主页新增“多选时优先直控先前单选的步兵”，默认开启。战术视角先单选一名步兵，再框选包含他的队伍，按 Tab 时优先单独选中并接管该步兵。未选中他、不可控或关闭选项时沿用原版入口。切换时可能会解除其他单位的选中状态。
+• 原扫描目录中的 .weapon 文件均参与武器库筛选，仍检查手持栏资格。已有模组库请在机瞄相机的进阶配置中点击“重新扫描武器库”。
+
+English
+• Home now offers “Prefer last single soldier in group selection” (on by default). Select one soldier, then a group containing that soldier. Tab selects that soldier alone for direct control if eligible. If absent, unavailable or disabled, the standard selection rules apply.
+• The sight scanner now checks .weapon files in all previously supported folders. Equipment eligibility filters still apply. Rescan existing libraries in Infantry > Iron Sights > Advanced Setup.
+
+[v134] 2026-12-08
+简体中文
+• 启动器与 DLL 共用诊断日志。即使 DLL 未加载，也会记录目标路径、进程、程序类型及失败阶段。可用时记录 Windows 错误码。DLL 记录引擎映像标识及就绪签名失败位置。
+
+English
+• Launcher and DLL now share one diagnostic log. Target path, process, binary type and failure stage are logged before the DLL can initialize. Windows error codes are included when available. The DLL logs engine image identifiers and the failing readiness signature location.
+
+[v133] 2026-12-08
+简体中文
+• “浏览”直接选择游戏目录。目录中含 mowas_2.exe 或 mowas_2_ed.exe 任一文件即可保存，启动对应进程后按文件名尝试加载 DLL。支持可解析为同一目标的路径别名。启动器区分 DLL 加载失败、引擎挂接失败和模组就绪。
+
+English
+• Browse now selects a folder directly. Either mowas_2.exe or mowas_2_ed.exe is sufficient to save the folder. The launcher attempts DLL loading for the matching running executable and recognizes aliases resolving to the same path. Its status distinguishes DLL load failure, engine hook failure, and readiness.
+
+[v132] 2026-12-08
+简体中文
+• 击杀标志、音效和个人击杀信息扩展至可归因于直控单位的敌方步兵、感染者、载具、固定武器和其他敌方单位。原版直控和 TPS/FPS 共用判定，友军、自毁及来源不明的死亡不触发。脚本死亡可沿用近期可归因的弹药伤害，同一目标的重复事件会去重。
+• 阵营优先显示本地化名称或档案标识，缺少阵营资料时显示玩家槽位。带感染者标签的单位在回退时显示“感染者 · 玩家 N”，其分类与槽位编号无关。
+
+English
+• Kill markers, sounds, and personal kill information cover confirmed losses of hostile infantry, infected, vehicles, emplaced weapons, and other hostile units attributed to the unit in direct control. Native direct control and TPS/FPS share the same rules. Friendly kills, self-destruction, and deaths without an attributable attacker are excluded. Scripted deaths can use a recent attributable projectile hit, and duplicate events for the same victim are filtered.
+• Faction labels prefer localized names or source identifiers. If faction data is missing, the player slot is shown. Tagged infected fall back to “Infected · Player N” regardless of their slot number.
+
+[v131] 2026-12-08
+简体中文
+• 撤销 v129 原版直控卡键改动。为 TPS/FPS 增加只读移动诊断，记录方向键按下、松开及物理输入与引擎移动不一致的情况。
+• 识别 Dawn of the Dead 的感染者标签，并为明确归因于当前直控单位的脚本死亡补充击杀反馈路径。
+
+English
+• Reverted the v129 changes for stuck movement in native direct control. Added read-only TPS/FPS movement diagnostics for key press and release and discrepancies between physical input and engine movement.
+• Recognized infected tags used by Dawn of the Dead and added a kill-feedback path for scripted deaths attributable to the currently controlled unit.
+
+[v130] 2026-12-08
+简体中文
+• “强制显示原版击中提示”覆盖原版计时和绘制开关。1992 A Dying World 和 Dawn of the Dead 注释掉配置段时，由游戏按原版的 0.5 秒绘制白色 X。移除 v129 的白色 X 补绘。
+• 恢复旧版击杀武器识别顺序，仅当结果是 gun_back 时回退到实际武器的本地化名称或源文件名。
+• 回撤 v129 对俯射角度和联机模拟的修改。
+
+English
+• Force Native Hit Marker overrides the native timer and drawing flags. When 1992 A Dying World or Dawn of the Dead omits the configuration block, the game draws its own white X for the stock 0.5 seconds. Removed the white-X fallback drawn by v129.
+• Restored the previous weapon-name lookup order. A gun_back result falls back to the actual weapon’s localized name or source filename.
+• Reverted the v129 changes to downhill aiming and multiplayer simulation.
+
+[v129] 2026-12-08
+简体中文
+• 移除启动器的固定文件指纹限制及当时工坊发行包的版本上下限。运行时保留引擎接口兼容检查。
+• 加入原版击中标志的补绘回退，并优先通过源武器文件识别击杀武器。
+• 过场对话框出现时交还鼠标。尝试修复原版直控卡键、俯射偏高和联机不同步，其中原版直控改动于 v131 撤销，俯射和联机改动于 v130 撤销。
+
+English
+• Removed the launcher's fixed executable fingerprint restriction and the version bounds in that Workshop package. Runtime engine compatibility checks remained active.
+• Added a fallback drawing path for the native hit marker and prioritized the weapon source file when resolving kill weapon names.
+• Released the mouse during cutscene dialogs. Added fixes for stuck movement in native direct control, downhill aim, and multiplayer desync. The native movement change was reverted in v131, and the downhill aim and multiplayer changes were reverted in v130.
+
+[v128] 2026-12-06
+简体中文
+• 撤销 v125–v127 的曲射步枪持枪姿势特判、装填计时例外、父骨骼覆盖及 GRIP_CURVED 诊断。
+• 确认原版 em3_mark1、type99rifle_at 与 type99rifle 共用步枪动画选择表。仍带步枪标签、但被其他模组分入其他动画类别的曲射武器，在 TPS/FPS 中使用普通步枪的持枪、步态、瞄准和开火动画选择表。装填、切枪和曲射弹道沿用原版。
+
+English
+• Reverted the v125–v127 special handling for indirect-fire rifle grips, reload timing, parent bone overrides, and GRIP_CURVED diagnostics.
+• Verified that stock em3_mark1 and type99rifle_at share the standard rifle animation table with type99rifle. In TPS/FPS, rifle-tagged indirect-fire weapons reassigned by other mods use the standard rifle table for grip, gait, aim, and firing. Reloading, weapon switching, and indirect-fire ballistics retain native behavior.
